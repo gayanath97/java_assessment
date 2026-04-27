@@ -125,3 +125,4 @@ Import [`API.postman_collection.json`](API.postman_collection.json).
 
 Environment variable suggestion:
 - `baseUrl = http://localhost:8080`
+- `swagger-ui = http://localhost:8080/swagger-ui/index.html#/`
