@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: clinic-api
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/clinic}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui

@@ -1,0 +1,180 @@
+{
+  "info": {
+    "name": "Clinic Appointment & Notification API",
+    "_postman_id": "f7b0d55e-7b6f-4b08-9e29-8a0f9a2b2ef1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "patientId", "value": "" },
+    { "key": "practitionerId", "value": "" },
+    { "key": "appointmentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "Create Patient",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/patients", "host": ["{{baseUrl}}"], "path": ["api", "patients"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"991234567V\",\n  \"person\": {\n    \"fullName\": \"Jane Doe\",\n    \"dateOfBirth\": \"1990-01-01\",\n    \"contact\": {\n      \"email\": \"jane@example.com\",\n      \"phone\": \"+94770000000\"\n    }\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Patient by Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/patients/{{patientId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "patients", "{{patientId}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Patients by nationalId",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/patients?nationalId=991234567V",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "patients"],
+              "query": [{ "key": "nationalId", "value": "991234567V" }]
+            }
+          }
+        },
+        {
+          "name": "Search Patients by name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/patients?name=Jane",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "patients"],
+              "query": [{ "key": "name", "value": "Jane" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Practitioners",
+      "item": [
+        {
+          "name": "Create Practitioner",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/practitioners",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practitioners"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registrationNo\": \"SLMC-0001\",\n  \"specialty\": \"General\",\n  \"person\": {\n    \"fullName\": \"Dr. Smith\",\n    \"dateOfBirth\": \"1980-05-05\",\n    \"contact\": {\n      \"email\": \"dr.smith@example.com\",\n      \"phone\": \"+94771111111\"\n    }\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Practitioner by Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/practitioners/{{practitionerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practitioners", "{{practitionerId}}"]
+            }
+          }
+        },
+        {
+          "name": "List Practitioners",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/practitioners", "host": ["{{baseUrl}}"], "path": ["api", "practitioners"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Create Appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/appointments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "appointments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"{{patientId}}\",\n  \"practitionerId\": \"{{practitionerId}}\",\n  \"startTime\": \"2026-04-27T10:00:00Z\",\n  \"endTime\": \"2026-04-27T10:30:00Z\",\n  \"notes\": \"Initial consult\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Appointment by Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/appointments/{{appointmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "appointments", "{{appointmentId}}"]
+            }
+          }
+        },
+        {
+          "name": "List Appointments (by practitioner/date)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/appointments?practitionerId={{practitionerId}}&date=2026-04-27&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "appointments"],
+              "query": [
+                { "key": "practitionerId", "value": "{{practitionerId}}" },
+                { "key": "date", "value": "2026-04-27" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Appointment",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/appointments/{{appointmentId}}/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "appointments", "{{appointmentId}}", "cancel"]
+            }
+          }
+        },
+        {
+          "name": "Update Appointment Notes",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/appointments/{{appointmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "appointments", "{{appointmentId}}"]
+            },
+            "body": { "mode": "raw", "raw": "{\n  \"notes\": \"Updated notes\"\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}
+
